@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.Scanner;
 
 public class Main {
-    // Versión 0.1.0
+    // Versión 0.1.1
     static List<Person> validatedPersons = new ArrayList<>();
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
