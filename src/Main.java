@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class Main {
-    // Versión 0.1.0
+    // Versión 0.1.1
     static List<Person> validatedPersons = new ArrayList<>();
     public static void main(String[] args) {
 

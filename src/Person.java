@@ -1,23 +1,30 @@
 import java.util.Optional;
 
 public class Person {
-    public String name;
-    public Optional<String> town;
-    public Optional<Integer> age;
+    private String name;
+    private String town;
+    private int age;
 
     public Person(String name, Optional<String> town, Optional<Integer> age) {
         this.name = name;
-        this.town = town;
-        this.age = age.orElse(0).describeConstable();
+        this.town = town.orElse("Unknown");
+        this.age = age.orElse(0);
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public String getTown() {
+        return town;
+    }
+
+    public int getAge() {
+        return age;
+    }
 
     @Override
     public String toString() {
-        return "Person{" +
-                "name='" + name + '\'' +
-                ", town=" + town.orElse(null) +
-                ", age=" + age.get() +
-                '}';
+        return "Name: "+this.name +". Town: "+this.town+". Age: "+this.age+".";
     }
 }
