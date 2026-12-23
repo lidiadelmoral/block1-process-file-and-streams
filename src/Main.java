@@ -7,18 +7,52 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Scanner;
 
 public class Main {
     // Versión 0.1.0
     static List<Person> validatedPersons = new ArrayList<>();
     public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
 
+        System.out.println("Select an option");
+        int opt;
         validatedPersons= showAndValidate(args[0]);
+
+        do {
+            System.out.println("Select an option");
+            System.out.println("1.- Filter by age lower than 25");
+            System.out.println("2.- Delete those whose name starts with A");
+            System.out.println("3.- Search the first person whose town is Madrid");
+            System.out.println("4.- Search the first person whose town is Barcelona");
+            System.out.println("5.- Exit");
+            opt=Integer.parseInt(in.nextLine());
+            switch (opt) {
+                case 1:
+                    filterByAge();
+                    break;
+                case 2:
+                    deleteStartA();
+                    break;
+                case 3:
+                    firstWithMadrid();
+                    break;
+                case 4:
+                    firstWithBarcelona();
+                    break;
+
+                case 5:
+                    System.out.println("Closing program...");
+                    break;
+                default:
+                    System.out.println("Wrong input");
+            }
+        }while(opt !=5);
 
     }
 
     public static List<Person> showAndValidate(String path) {
-        List<String> lines = null;
+        List<String> lines;
         int lineNumber = 0;
         int correctas = 0;
         int incorrectas = 0;
@@ -44,7 +78,7 @@ public class Main {
                     continue;
                 }
 
-                Optional<String> town = (value.length > 1 && !value[1].trim().isEmpty())
+                Optional<String> town = (!value[1].trim().isEmpty())
                         ? Optional.of(value[1].trim())
                         : Optional.empty();
 
@@ -66,4 +100,8 @@ public class Main {
         return persons;
 
     }
+    public static void filterByAge(){}
+    public static void deleteStartA(){}
+    public static void firstWithMadrid(){}
+    public static void firstWithBarcelona(){}
 }
