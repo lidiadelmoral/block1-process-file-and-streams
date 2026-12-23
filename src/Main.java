@@ -4,10 +4,7 @@ import resources.TipoError;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
     // Versión 0.1.1
@@ -104,7 +101,10 @@ public class Main {
         validatedPersons.stream().filter(person -> person.getAge() < 25).forEach(System.out::println);
 
     }
-    public static void deleteStartA(){}
+    public static void deleteStartA(){
+       validatedPersons= validatedPersons.stream().filter(person -> !person.getName().toUpperCase(Locale.ROOT).startsWith("A")).toList();
+       validatedPersons.forEach(System.out::println);
+    }
     public static void firstWithMadrid(){}
     public static void firstWithBarcelona(){}
 }
