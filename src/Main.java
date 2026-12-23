@@ -5,16 +5,18 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Stream;
 
 public class Main {
     // Versión 0.1.1
     static List<Person> validatedPersons = new ArrayList<>();
+
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
 
         System.out.println("Select an option");
         int opt;
-        validatedPersons= showAndValidate(args[0]);
+        validatedPersons = showAndValidate(args[0]);
 
         do {
             System.out.println("Select an option");
@@ -23,19 +25,20 @@ public class Main {
             System.out.println("3.- Search the first person whose town is Madrid");
             System.out.println("4.- Search the first person whose town is Barcelona");
             System.out.println("5.- Exit");
-            opt=Integer.parseInt(in.nextLine());
+            opt = Integer.parseInt(in.nextLine());
             switch (opt) {
                 case 1:
-                    filterByAge();
+                    Stream<Person> list = filterByAge();
+                    list.forEach(System.out::println);
                     break;
                 case 2:
                     deleteStartA();
                     break;
                 case 3:
-                    firstWithMadrid();
+                    firstWithTown(filterByAge(), "MADRID");
                     break;
                 case 4:
-                    firstWithBarcelona();
+                    firstWithTown(filterByAge(), "BARCELONA");
                     break;
 
                 case 5:
@@ -44,7 +47,7 @@ public class Main {
                 default:
                     System.out.println("Wrong input");
             }
-        }while(opt !=5);
+        } while (opt != 5);
 
     }
 
@@ -75,9 +78,7 @@ public class Main {
                     continue;
                 }
 
-                Optional<String> town = (!value[1].trim().isEmpty())
-                        ? Optional.of(value[1].trim())
-                        : Optional.empty();
+                Optional<String> town = (!value[1].trim().isEmpty()) ? Optional.of(value[1].trim()) : Optional.empty();
 
                 persons.add(new Person(value[0], town, Optional.of(Integer.parseInt(value[2]))));
                 correctas++;
@@ -89,22 +90,29 @@ public class Main {
                 System.out.println(persona.toString());
             }
 
-        } catch (IOException e ) {
+        } catch (IOException e) {
 
-            e.getMessage();
+            System.out.println(e.getMessage());
 
         }
         return persons;
 
     }
-    public static void filterByAge(){
-        validatedPersons.stream().filter(person -> person.getAge() < 25).forEach(System.out::println);
+
+    public static Stream<Person> filterByAge() {
+        return validatedPersons.stream().filter(person -> person.getAge() < 25);
 
     }
-    public static void deleteStartA(){
-       validatedPersons= validatedPersons.stream().filter(person -> !person.getName().toUpperCase(Locale.ROOT).startsWith("A")).toList();
-       validatedPersons.forEach(System.out::println);
+
+    public static void deleteStartA() {
+        validatedPersons = validatedPersons.stream().filter(person -> !person.getName().toUpperCase(Locale.ROOT).startsWith("A")).toList();
+        validatedPersons.forEach(System.out::println);
     }
-    public static void firstWithMadrid(){}
-    public static void firstWithBarcelona(){}
+
+
+    public static void firstWithTown(Stream<Person> filtered, String town) {
+        Optional<Person> p = filtered.filter(person -> person.getTown().toUpperCase(Locale.ROOT).equals(town)).findFirst();
+        System.out.println(p.isPresent() ? p.get().toString() : "Not person found.");
+    }
+
 }
