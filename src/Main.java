@@ -100,7 +100,10 @@ public class Main {
         return persons;
 
     }
-    public static void filterByAge(){}
+    public static void filterByAge(){
+        validatedPersons.stream().filter(person -> person.getAge() < 25).forEach(System.out::println);
+
+    }
     public static void deleteStartA(){}
     public static void firstWithMadrid(){}
     public static void firstWithBarcelona(){}
